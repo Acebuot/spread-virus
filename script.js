@@ -7,9 +7,11 @@ const DITTO_URL =
 
 const HEART_URL = "./pinkheart.png";
 
-const music = new Audio(
-  "https://basepic.com/YBjxW5Er/happy-burthday.mp3"
-);
+//const music = new Audio(
+  //"https://basepic.com/YBjxW5Er/happy-burthday.mp3"
+//);
+
+const music = new Audio("./happy burthday.mp3");
 
 music.loop = true;
 music.preload = "auto";

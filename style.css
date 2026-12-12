@@ -178,7 +178,7 @@ canvas {
   font-style: italic;
 }
 
-.virus-disclaimer {
+#virus-disclaimer {
   margin: 0;
   font-family: Arial, sans-serif;
   font-size: 9px;

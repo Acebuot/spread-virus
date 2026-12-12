@@ -165,7 +165,7 @@ button.addEventListener("click", () => {
 
 
 function createHeart() {
-  const HEART_URL = "./pinkheart.jpg";
+  const HEART_URL = "./pinkheart.png";
   
   heart.className = "heart";
 

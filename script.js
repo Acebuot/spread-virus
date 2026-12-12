@@ -166,7 +166,7 @@ button.addEventListener("click", () => {
   setInterval(createFlyingDitto, 200);
 
   // Add subtle floating hearts
-  setInterval(createHeart, 30);
+  setInterval(createHeart, 40);
 
   // Start animations
   animateFlyingDittos();

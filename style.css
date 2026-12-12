@@ -203,3 +203,14 @@ canvas {
     0 1px 0 #075b0b,
     0 3px 6px rgba(0,0,0,0.3);
 }
+
+
+#skull {
+  position: fixed;
+  width: 100px;
+  height: auto;
+  left: 50%;
+  top: calc(50% - 115px);
+  transform: translateX(-50%);
+  object-fit: contain;
+}

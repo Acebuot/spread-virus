@@ -1,6 +1,7 @@
 const button = document.getElementById("start");
 const canvas = document.getElementById("party");
 const greeting = document.getElementById("greeting");
+const isPhone = window.matchMedia("(max-width: 600px)").matches;
 
 const DITTO_URL =
   "https://media.tenor.com/UkshIJcvqR0AAAAm/kicau-mania-scuba-kicau.webp";

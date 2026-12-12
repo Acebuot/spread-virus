@@ -77,8 +77,9 @@ function createFlyingDitto() {
     position: fixed;
     width: ${size}px;
     height: auto;
-    left: ${startX}px;
+    left: 0px;
     top: ${Math.random() * 90}vh;
+    transform: translate3d(${startX}px, 0, 0);
     opacity: ${0.1 + Math.random() * 0.6};
     z-index: 1;
     pointer-events: none;
@@ -104,7 +105,7 @@ function animateFlyingDittos() {
 
     ditto.x += ditto.speed;
 
-    ditto.element.style.left = ditto.x + "px";
+    ditto.element.style.transform = `translate3d(${ditto.x}px, 0, 0)`;
 
     if (
       (ditto.speed > 0 &&

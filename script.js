@@ -188,7 +188,18 @@ button.addEventListener("click", () => {
 
   // REMOVE ENTIRE DOWNLOAD BOX
 
+  try {
   downloadBox.remove();
+
+  if (!document.body.contains(downloadBox)) {
+    console.log("SUCCESS: Download box was successfully removed from the DOM.");
+  } else {
+    console.error("FAILED: Download box still exists in the DOM.");
+  }
+
+} catch (error) {
+  console.error("ERROR: Failed to remove download box:", error);
+}
 
   // SHOW BACKGROUND
 

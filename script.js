@@ -156,16 +156,17 @@ button.addEventListener("click", () => {
   document.body.appendChild(ditto);
 
   // Start with a few floating Dittos
-  for (let i = 0; i < 24; i++) {
+  for (let i = 0; i < 18; i++) {
     createFlyingDitto();
     createHeart();
+    createHeart()
   }
 
   // Add more Dittos periodically
   setInterval(createFlyingDitto, 350);
 
   // Add subtle floating hearts
-  setInterval(createHeart, 450);
+  setInterval(createHeart, 100);
 
   // Start animations
   animateFlyingDittos();

@@ -1,11 +1,11 @@
-
 const button = document.getElementById("start");
 const canvas = document.getElementById("party");
 const greeting = document.getElementById("greeting");
-const ctx = canvas.getContext("2d");
 
 const DITTO_URL =
   "https://media.tenor.com/UkshIJcvqR0AAAAm/kicau-mania-scuba-kicau.webp";
+
+const HEART_URL = "./pinkheart.png";
 
 const music = new Audio(
   "https://basepic.com/YBjxW5Er/happy-burthday.mp3"
@@ -25,7 +25,9 @@ const colors = [
 ];
 
 // BIG DITTO
+
 const ditto = document.createElement("img");
+
 ditto.src = DITTO_URL;
 ditto.alt = "Dancing Ditto";
 
@@ -39,24 +41,11 @@ ditto.style.cssText = `
   object-fit: contain;
   z-index: 2;
   animation: dittoDance 0.5s infinite alternate ease-in-out;
+  pointer-events: none;
 `;
-
-const style = document.createElement("style");
-
-style.textContent = `
-  @keyframes dittoDance {
-    from {
-      transform: translate(-50%, -50%) rotate(-12deg) scale(0.95);
-    }
-    to {
-      transform: translate(-50%, -55%) rotate(12deg) scale(1.05);
-    }
-  }
-`;
-
-document.head.appendChild(style);
 
 // FLYING DITTOS
+
 const flyingDittos = [];
 
 function createFlyingDitto() {
@@ -78,7 +67,7 @@ function createFlyingDitto() {
     height: auto;
     left: ${startX}px;
     top: ${Math.random() * 90}vh;
-    opacity: ${0.1 + Math.random() * 0.9};
+    opacity: ${0.1 + Math.random() * 0.6};
     z-index: 1;
     pointer-events: none;
   `;
@@ -111,7 +100,28 @@ function animateFlyingDittos() {
   requestAnimationFrame(animateFlyingDittos);
 }
 
+// FLOATING PIXEL HEARTS
+
+function createHeart() {
+  const heart = document.createElement("img");
+
+  heart.src = HEART_URL;
+  heart.alt = "";
+  heart.className = "heart";
+
+  heart.style.left = Math.random() * 90 + 5 + "vw";
+  heart.style.width = (18 + Math.random() * 14) + "px";
+  heart.style.animationDuration = (6 + Math.random() * 3) + "s";
+
+  document.body.appendChild(heart);
+
+  heart.addEventListener("animationend", () => {
+    heart.remove();
+  });
+}
+
 // BACKGROUND ANIMATION
+
 let lastColor = 0;
 
 function animateBackground(timestamp) {
@@ -126,56 +136,39 @@ function animateBackground(timestamp) {
 }
 
 // START EVERYTHING
+
 button.addEventListener("click", () => {
+
+  // Start music
   music.play().catch(error => {
-  console.log("Music playback failed:", error);
-});
+    console.log("Music playback failed:", error);
+  });
+
   button.remove();
 
+  // Show background
   canvas.style.display = "block";
-  canvas.style.position = "fixed";
-  canvas.style.inset = "0";
-  canvas.style.zIndex = "0";
 
+  // Show birthday message
   greeting.style.display = "block";
-  greeting.style.visibility = "visible";
-  greeting.style.opacity = "1";
-  greeting.style.zIndex = "3";
 
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-
+  // Add big Ditto
   document.body.appendChild(ditto);
-  
-  setInterval(createHeart, 30);
 
-  // Start with 12 flying Dittos
+  // Start with a few floating Dittos
   for (let i = 0; i < 12; i++) {
     createFlyingDitto();
   }
 
-  // Keep the same overall spawn rate
-  setInterval(createFlyingDitto, 350);
+  // Add more Dittos periodically
+  setInterval(createFlyingDitto, 700);
 
+  // Add subtle floating hearts
+  setInterval(createHeart, 1100);
+
+  // Start animations
   animateFlyingDittos();
   requestAnimationFrame(animateBackground);
 
   document.title = "Happy Birthday Sara!";
 });
-
-
-function createHeart() {
-  const HEART_URL = "./pinkheart.png";
-  
-  heart.className = "heart";
-
-  heart.style.left = Math.random() * 90 + 5 + "vw";
-  heart.style.width = (20 + Math.random() * 12) + "px";
-  heart.style.height = "auto";
-
-  document.body.appendChild(heart);
-
-  setTimeout(() => {
-    heart.remove();
-  }, 5000);
-}

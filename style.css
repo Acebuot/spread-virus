@@ -178,6 +178,14 @@ canvas {
   font-style: italic;
 }
 
+.virus-disclaimer {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  color: #999;
+  text-align: center;
+}
+
 /* ANIMATIONS */
 
 @keyframes greetingFade {

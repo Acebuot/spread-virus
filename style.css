@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
 }
@@ -6,154 +7,54 @@ body {
   margin: 0;
   min-height: 100vh;
   overflow: hidden;
+
   display: flex;
   justify-content: center;
   align-items: center;
+
   background: white;
   font-family: Arial, sans-serif;
 }
 
-button {
-  padding: 14px 28px;
-  background: black;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  font-size: 16px;
-  cursor: pointer;
-  z-index: 10;
-  transition: transform 0.2s ease;
-}
+/* DOWNLOAD BOX */
 
-button:hover {
-  transform: scale(1.06);
-}
-
-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: none;
-  z-index: 0;
-}
-
-#greeting {
-  display: none;
-  position: fixed;
-  top: 8%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 90%;
-  max-width: 650px;
-  text-align: center;
-  z-index: 3;
-  padding: 25px;
-  color: #fff8ed;
-  font-family: Georgia, serif;
-
-  background: rgba(30, 20, 40, 0.12);
-  backdrop-filter: blur(1px);
-  -webkit-backdrop-filter: blur(1px);
-
-  border-radius: 20px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-
-  animation: greetingFade 2s ease forwards;
-}
-
-#greeting h1 {
-  color: white;
-  font-size: clamp(28px, 5vw, 48px);
-  margin: 0 0 25px;
-}
-
-.sara {
-  color: #ff9fc5;
-}
-
-#greeting p {
-  font-size: clamp(17px, 2.5vw, 21px);
-  line-height: 1.7;
-  font-style: italic;
-}
-
-.signature {
-  margin-top: 30px;
+.download-box {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  font-size: 23px;
+  align-items: center;
+  gap: 12px;
+
+  padding: 20px 25px;
+
+  border: 1px solid #999;
+  border-radius: 8px;
+
+  background: rgba(255,255,255,0.8);
+
+  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+
+  z-index: 10;
 }
 
-.signature strong {
-  color: #65a9e8;
-  font-size: 34px;
-  font-weight: normal;
-  font-style: italic;
-}
-
-@keyframes greetingFade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* Floating pixel hearts */
-
-.heart {
-  position: fixed;
-  bottom: -40px;
+.yay-image {
+  display: block;
+  width: clamp(180px, 28vw, 380px);
+  max-width: 100%;
   height: auto;
-  pointer-events: none;
-  z-index: 4;
-  opacity: 0;
-  animation: floatHeart 7s ease-in forwards;
+  margin: 0 auto 10px;
+  object-fit: contain;
 }
 
-@keyframes floatHeart {
-  0% {
-    transform: translateY(0) rotate(-10deg);
-    opacity: 0;
-  }
+.download-instruction {
+  margin: 0;
 
-  20% {
-    opacity: 0.65;
-  }
-
-  100% {
-    transform: translateY(-85vh) rotate(15deg);
-    opacity: 0;
-  }
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  color: #333;
 }
 
-@keyframes dittoDance {
-  from {
-    transform: translate(-50%, -50%) rotate(-12deg) scale(0.95);
-  }
-
-  to {
-    transform: translate(-50%, -55%) rotate(12deg) scale(1.05);
-  }
-}
-
-@media (max-width: 600px) {
-  #greeting {
-    top: 7%;
-    padding: 18px;
-    width: 94%;
-  }
-
-  #greeting p {
-    line-height: 1.5;
-  }
-}
-
-
-
+/* DOWNLOAD BUTTON */
 
 #start {
   padding: 18px 42px;
@@ -192,51 +93,160 @@ canvas {
   );
 
   transform: translateY(-2px);
-  box-shadow:
-    0 7px 0 #075b0b,
-    0 10px 18px rgba(0,0,0,0.35);
 }
 
 #start:active {
   transform: translateY(4px);
-  box-shadow:
-    0 1px 0 #075b0b,
-    0 3px 6px rgba(0,0,0,0.3);
 }
 
-.download-box {
+/* BACKGROUND */
+
+canvas {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: none;
+  z-index: 0;
+}
+
+/* GREETING */
+
+#greeting {
+  display: none;
+
+  position: fixed;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 90%;
+  max-width: 650px;
+
+  text-align: center;
+  z-index: 3;
+
+  padding: 25px;
+
+  color: #fff8ed;
+  font-family: Georgia, serif;
+
+  background: rgba(30, 20, 40, 0.12);
+
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+
+  border-radius: 20px;
+
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+
+  animation: greetingFade 2s ease forwards;
+}
+
+#greeting h1 {
+  color: white;
+  font-size: clamp(28px, 5vw, 48px);
+  margin: 0 0 25px;
+}
+
+.sara {
+  color: #ff9fc5;
+}
+
+#greeting p {
+  font-size: clamp(17px, 2.5vw, 21px);
+  line-height: 1.7;
+  font-style: italic;
+}
+
+.signature {
+  margin-top: 30px;
+
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 12px;
+  gap: 8px;
 
-  padding: 20px 25px;
-
-  border: 1px solid #999;
-  border-radius: 8px;
-
-  background: rgba(255,255,255,0.8);
-
-  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+  font-size: 23px;
 }
 
-.download-instruction {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-
-  margin: 0;
-
-  font-family: Arial, sans-serif;
-  font-size: 13px;
-  font-weight: bold;
-  color: #333;
+.signature strong {
+  color: #65a9e8;
+  font-size: 34px;
+  font-weight: normal;
+  font-style: italic;
 }
 
-.yay-image {
-  display: block;
-  width: clamp(180px, 28vw, 380px);
+/* ANIMATIONS */
+
+@keyframes greetingFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) rotate(-10deg);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.65;
+  }
+
+  100% {
+    transform: translateY(-85vh) rotate(15deg);
+    opacity: 0;
+  }
+}
+
+@keyframes dittoDance {
+  from {
+    transform: translate(-50%, -50%) rotate(-12deg) scale(0.95);
+  }
+
+  to {
+    transform: translate(-50%, -55%) rotate(12deg) scale(1.05);
+  }
+}
+
+/* HEARTS */
+
+.heart {
+  position: fixed;
+  bottom: -40px;
   height: auto;
-  margin: 0 auto 25px;
-  object-fit: contain;
+
+  pointer-events: none;
+  z-index: 4;
+
+  opacity: 0;
+  animation: floatHeart 7s ease-in forwards;
+}
+
+/* PHONE */
+
+@media (max-width: 600px) {
+
+  #greeting {
+    top: 7%;
+    padding: 18px;
+    width: 94%;
+  }
+
+  #greeting p {
+    line-height: 1.5;
+  }
+
+  #start {
+    font-size: 18px;
+    padding: 16px 28px;
+  }
+
 }

@@ -176,14 +176,32 @@ function animateBackground(timestamp) {
   requestAnimationFrame(animateBackground);
 }
 
+
+// FULL SCREEN TEST
+async function enterFullscreen() {
+  console.log("Attempting fullscreen...");
+
+  try {
+    if (!document.fullscreenEnabled) {
+      console.error("Fullscreen is not enabled in this browser.");
+      return;
+    }
+
+    await document.documentElement.requestFullscreen();
+
+    console.log("SUCCESS: Website is now fullscreen!");
+
+  } catch (error) {
+    console.error("FULLSCREEN FAILED:", error.name, error.message);
+  }
+}
+
 // START EVERYTHING
 
 button.addEventListener("click", () => {
 
   // ENTER FULLSCREEN
-  document.documentElement.requestFullscreen()
-    .then(() => console.log("Entered fullscreen!"))
-    .catch(error => console.error("Fullscreen failed:", error));
+  enterFullscreen();
   
   // START MUSIC
 

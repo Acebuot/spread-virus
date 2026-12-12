@@ -232,3 +232,11 @@ canvas {
   font-weight: bold;
   color: #333;
 }
+
+.yay-image {
+  display: block;
+  width: clamp(180px, 28vw, 380px);
+  height: auto;
+  margin: 0 auto 25px;
+  object-fit: contain;
+}

@@ -165,9 +165,8 @@ button.addEventListener("click", () => {
 
 
 function createHeart() {
-  const heart = document.createElement("img");
+  const HEART_URL = "./pinkheart.jpg";
   
-  heart.src = "https://png.pngtree.com/png-clipart/20210216/ourmid/pngtree-heart-8-bit-pixel-png-image_2896183.jpg";
   heart.className = "heart";
 
   heart.style.left = Math.random() * 90 + 5 + "vw";

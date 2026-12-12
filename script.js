@@ -1,22 +1,29 @@
+
 const button = document.getElementById("start");
+const downloadBox = document.getElementById("downloadBox");
 const canvas = document.getElementById("party");
 const greeting = document.getElementById("greeting");
-const isPhone = window.matchMedia("(max-width: 600px)").matches;
+
+const ctx = canvas.getContext("2d");
+
+const isPhone = window.matchMedia(
+  "(max-width: 600px)"
+).matches;
 
 const DITTO_URL =
   "https://media.tenor.com/UkshIJcvqR0AAAAm/kicau-mania-scuba-kicau.webp";
 
 const HEART_URL = "./pinkheart.png";
 
-//const music = new Audio(
-  //"https://basepic.com/YBjxW5Er/happy-burthday.mp3"
-//);
+// MUSIC
 
 const music = new Audio("./happy burthday.mp3");
 
 music.loop = true;
 music.preload = "auto";
 music.volume = 0.8;
+
+// BACKGROUND COLORS
 
 const colors = [
   "#ff69b4",
@@ -52,12 +59,14 @@ ditto.style.cssText = `
 const flyingDittos = [];
 
 function createFlyingDitto() {
+
   const img = document.createElement("img");
 
   img.src = DITTO_URL;
   img.alt = "Flying Ditto";
 
   const size = 25 + Math.random() * 75;
+
   const fromLeft = Math.random() < 0.5;
 
   const startX = fromLeft
@@ -80,22 +89,33 @@ function createFlyingDitto() {
   flyingDittos.push({
     element: img,
     x: startX,
-    speed: (1 + Math.random() * 4) * (fromLeft ? 1 : -1)
+    speed: (1 + Math.random() * 4) *
+      (fromLeft ? 1 : -1)
   });
 }
 
+// MOVE FLYING DITTOS
+
 function animateFlyingDittos() {
+
   for (let i = flyingDittos.length - 1; i >= 0; i--) {
+
     const ditto = flyingDittos[i];
 
     ditto.x += ditto.speed;
+
     ditto.element.style.left = ditto.x + "px";
 
     if (
-      (ditto.speed > 0 && ditto.x > window.innerWidth + 120) ||
-      (ditto.speed < 0 && ditto.x < -120)
+      (ditto.speed > 0 &&
+        ditto.x > window.innerWidth + 120) ||
+
+      (ditto.speed < 0 &&
+        ditto.x < -120)
     ) {
+
       ditto.element.remove();
+
       flyingDittos.splice(i, 1);
     }
   }
@@ -106,15 +126,21 @@ function animateFlyingDittos() {
 // FLOATING PIXEL HEARTS
 
 function createHeart() {
+
   const heart = document.createElement("img");
 
   heart.src = HEART_URL;
   heart.alt = "";
   heart.className = "heart";
 
-  heart.style.left = Math.random() * 90 + 5 + "vw";
-  heart.style.width = (18 + Math.random() * 14) + "px";
-  heart.style.animationDuration = (6 + Math.random() * 3) + "s";
+  heart.style.left =
+    Math.random() * 90 + 5 + "vw";
+
+  heart.style.width =
+    (18 + Math.random() * 14) + "px";
+
+  heart.style.animationDuration =
+    (6 + Math.random() * 3) + "s";
 
   document.body.appendChild(heart);
 
@@ -126,11 +152,23 @@ function createHeart() {
 // BACKGROUND ANIMATION
 
 let lastColor = 0;
+let currentColor = -1;
 
 function animateBackground(timestamp) {
+
   if (timestamp - lastColor > 400) {
-    canvas.style.background =
-      colors[Math.floor(Math.random() * colors.length)];
+
+    let nextColor;
+
+    do {
+      nextColor = Math.floor(
+        Math.random() * colors.length
+      );
+    } while (nextColor === currentColor);
+
+    currentColor = nextColor;
+
+    canvas.style.background = colors[currentColor];
 
     lastColor = timestamp;
   }
@@ -142,38 +180,59 @@ function animateBackground(timestamp) {
 
 button.addEventListener("click", () => {
 
-  // Start music
+  // START MUSIC
+
   music.play().catch(error => {
     console.log("Music playback failed:", error);
   });
 
-  button.remove();
+  // REMOVE ENTIRE DOWNLOAD BOX
 
-  // Show background
+  downloadBox.remove();
+
+  // SHOW BACKGROUND
+
   canvas.style.display = "block";
 
-  // Show birthday message
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  // SHOW GREETING
+
   greeting.style.display = "block";
 
-  // Add big Ditto
+  // ADD MAIN DITTO
+
   document.body.appendChild(ditto);
 
-  // Start with a few floating Dittos
+  // INITIAL DITTOS AND HEARTS
+
   for (let i = 0; i < 18; i++) {
     createFlyingDitto();
-    createHeart();
-    createHeart()
   }
 
-  // Add more Dittos periodically
-  setInterval(createFlyingDitto, isPhone ? 200 : 100);
+  for (let i = 0; i < 36; i++) {
+    createHeart();
+  }
 
-  // Add subtle floating hearts
-  setInterval(createHeart, isPhone ? 120 : 40);
+  // SPAWN INTERVALS
 
-  // Start animations
+  setInterval(
+    createFlyingDitto,
+    isPhone ? 200 : 100
+  );
+
+  setInterval(
+    createHeart,
+    isPhone ? 120 : 40
+  );
+
+  // START ANIMATIONS
+
   animateFlyingDittos();
+
   requestAnimationFrame(animateBackground);
 
   document.title = "Happy Birthday Sara!";
+
 });

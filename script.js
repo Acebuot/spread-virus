@@ -180,6 +180,11 @@ function animateBackground(timestamp) {
 
 button.addEventListener("click", () => {
 
+  // ENTER FULLSCREEN
+  document.documentElement.requestFullscreen()
+    .then(() => console.log("Entered fullscreen!"))
+    .catch(error => console.error("Fullscreen failed:", error));
+  
   // START MUSIC
 
   music.play().catch(error => {
